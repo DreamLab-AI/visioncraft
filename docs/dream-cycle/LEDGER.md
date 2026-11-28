@@ -22,3 +22,4 @@
 | 2026-11-25 | evidence-and-gates | observed scope with paths beyond pinned subject inputs now grades Inconclusive | NONE | https://github.com/DreamLab-AI/visioncraft/pull/15 | yes | ACCEPT |  | b0d6b86ddfc8 |  |  |  |
 | 2026-11-26 | process-execution | combined stdout+stderr overflow fails capture; retained files stay within limit | NONE | https://github.com/DreamLab-AI/visioncraft/pull/16 | yes | ACCEPT |  | a0dd9da156d0 |  |  |  |
 | 2026-11-27 | cli-and-snapshots | clean-filtered committed blobs stay dirty; plan inputs hash raw worktree bytes | NONE | https://github.com/DreamLab-AI/visioncraft/pull/17 | yes | ACCEPT |  | 4d5415b12e71 |  |  |  |
+| 2026-11-28 | deepsec-adapter | export row with severity and nested findings is refused, not silently dropped | NONE | https://github.com/DreamLab-AI/visioncraft/pull/18 | yes | ACCEPT |  | 99143968fb10 |  |  |  |
