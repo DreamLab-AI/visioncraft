@@ -27,3 +27,4 @@
 | 2026-11-30 | plan-contract | per-invocation argv (16384) and env-name (1024) counts gain admission ceilings | NONE | https://github.com/DreamLab-AI/visioncraft/pull/19 | yes | ACCEPT |  | 71966f648dec |  |  |  |
 | 2026-12-01 | skill-eval-harness | skill-eval boundaries (leakage, parsing, scoring, splits) pinned by new tests | NONE | https://github.com/DreamLab-AI/visioncraft/pull/20 | yes | ACCEPT |  | 708dda3b6c0c |  |  |  |
 | 2026-12-02 | plan-contract | VETOED: plan parse refuses duplicate/unknown fields (nested too), errors… | NONE | NONE | yes | INCONCLUSIVE |  | af7961bc77f8 |  |  |  |
+| 2026-12-03 | evidence-and-gates | VETOED: receipts claiming complete capture must record both streams… | NONE | VETOED | yes | REJECT |  | d46a3cbdc741 |  |  |  |
