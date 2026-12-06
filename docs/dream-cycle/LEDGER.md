@@ -30,3 +30,4 @@
 | 2026-12-03 | evidence-and-gates | VETOED: receipts claiming complete capture must record both streams… | NONE | VETOED | yes | REJECT |  | d46a3cbdc741 |  |  |  |
 | 2026-12-04 | process-execution | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 20d82d5b8064 |  |  |  |
 | 2026-12-05 | cli-and-snapshots | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | f481aa1767a4 |  |  |  |
+| 2026-12-06 | deepsec-adapter | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 460e25901980 |  |  |  |
