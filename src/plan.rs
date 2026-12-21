@@ -17,6 +17,10 @@ pub const MAX_PLAN_INPUTS: usize = 16_384;
 pub const MAX_PLAN_DURATION_MS: u64 = 86_400_000;
 /// Maximum sum of declared stdout/stderr capture bounds: one GiB per plan.
 pub const MAX_PLAN_OUTPUT_BYTES: u64 = 1_073_741_824;
+/// Maximum number of literal argv elements in one invocation.
+pub const MAX_INVOCATION_ARGS: usize = 16_384;
+/// Maximum number of named environment variables in one invocation.
+pub const MAX_INVOCATION_ENV_NAMES: usize = 1024;
 
 /// Immutable code and configuration identity examined by a plan.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -120,8 +124,16 @@ impl Invocation {
             "argv cannot contain NUL",
         )?;
         require(
+            self.args.len() <= MAX_INVOCATION_ARGS,
+            "invocation argument count exceeds admission ceiling",
+        )?;
+        require(
             self.cwd == "." || relative_path(&self.cwd),
             "cwd must be a confined relative path",
+        )?;
+        require(
+            self.env.len() <= MAX_INVOCATION_ENV_NAMES,
+            "invocation environment-name count exceeds admission ceiling",
         )?;
         let mut names = BTreeSet::new();
         for name in &self.env {
