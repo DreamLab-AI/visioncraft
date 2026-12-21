@@ -3,8 +3,8 @@ sealmap: 2
 source: src/evaluate.rs
 module: "sym:cargo visioncraft . evaluate/"
 language: rust
-source_hash: blake3:1950321301950506d38ec7deb1bfe79f0a16099c9d90b833356be23f7f90556d
-lines: 666
+source_hash: blake3:8b31de4f190762ada9c9b23919d7efc1bc45a9fec507a2a471df59c71931953d
+lines: 708
 fragments: 4
 ---
 # `sym:cargo visioncraft . evaluate/` · src/evaluate.rs
@@ -107,7 +107,7 @@ classDiagram
 ```
 
 ## `sym:cargo visioncraft . evaluate/check_receipt().`
-`fn check_receipt(plan: &QualityPlan, digest: &str, check: &crate::CheckSpec, receipt: &ExecutionReceipt, context: &EvaluationContext<'_>,) -> (CheckOutcome, Vec<String>)` · L160-L273
+`fn check_receipt(plan: &QualityPlan, digest: &str, check: &crate::CheckSpec, receipt: &ExecutionReceipt, context: &EvaluationContext<'_>,) -> (CheckOutcome, Vec<String>)` · L165-L284
 ```mermaid
 sequenceDiagram
   participant visioncraft__evaluate as evaluate mod
@@ -154,6 +154,9 @@ sequenceDiagram
   end
   alt Some(paths) if !check.scope.iter().all(| p | paths.cont…
     Note over visioncraft__evaluate: return (CheckOutcome::Inconclusive, vec![#quot;observed scop…
+  else Some(paths) if !observed_scope_within_inputs(paths, &pl…
+    visioncraft__evaluate->>visioncraft__evaluate: observed_scope_within_inputs(paths, &plan.subject.input…
+    Note over visioncraft__evaluate: return (CheckOutcome::Inconclusive, vec![#quot;observed scop…
   else None if plan.policy.require_observed_scope
     Note over visioncraft__evaluate: return (CheckOutcome::Inconclusive, vec![#quot;observed sour…
   end
@@ -172,7 +175,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . evaluate/assessment_binding().`
-`fn assessment_binding(plan: &QualityPlan, digest: &str, subject: &Subject, claimed: &str, artifact: &crate::Artifact, at: u64, context: &EvaluationContext<'_>,) -> Result<(), ContractError>` · L298-L324
+`fn assessment_binding(plan: &QualityPlan, digest: &str, subject: &Subject, claimed: &str, artifact: &crate::Artifact, at: u64, context: &EvaluationContext<'_>,) -> Result<(), ContractError>` · L309-L335
 ```mermaid
 sequenceDiagram
   participant visioncraft__evaluate as evaluate mod
@@ -187,7 +190,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . evaluate/expectation_report().`
-`fn expectation_report(plan: &QualityPlan, digest: &str, expectation: &Expectation, checks: &[CheckReport], runs: &BTreeMap<&str, &ExecutionReceipt>, context: &EvaluationContext<'_>,) -> ExpectationRe…` · L326-L528
+`fn expectation_report(plan: &QualityPlan, digest: &str, expectation: &Expectation, checks: &[CheckReport], runs: &BTreeMap<&str, &ExecutionReceipt>, context: &EvaluationContext<'_>,) -> ExpectationRe…` · L337-L539
 ```mermaid
 sequenceDiagram
   participant visioncraft__evaluate as evaluate mod
