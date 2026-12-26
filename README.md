@@ -26,6 +26,8 @@ agent framework or model subscription is required for the core.
 [Rust API](https://docs.rs/visioncraft) ·
 [VisionFlow estate](#place-in-the-visionflow-estate)
 
+**Give a reviewer a repeatable check.** State the behaviour a user should see, capture the failing case and rerun it after the edit. Attach the result to the expectation. Teams can add specialist security and coverage checks through the optional Deepsec and Agentic QE integrations.
+
 ## Install
 
 Rust 1.88 or later is required. Native execution currently supports Linux with glibc or musl;
