@@ -3,8 +3,8 @@ sealmap: 2
 source: src/deepsec.rs
 module: "sym:cargo visioncraft . deepsec/"
 language: rust
-source_hash: blake3:854ecc6f32f348b299aed4807609cd7229d91f426a1af19ac2f3c9f4dd89e8e8
-lines: 1084
+source_hash: blake3:b65a097967d0a96b05d6f04d6a456f2226596f430142932c7ba27363269d6c09
+lines: 1116
 fragments: 6
 ---
 # `sym:cargo visioncraft . deepsec/` · src/deepsec.rs
@@ -137,7 +137,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . deepsec/findings().`
-`fn findings(bytes: &[u8]) -> Result<Vec<Value>, GateError>` · L371-L410
+`fn findings(bytes: &[u8]) -> Result<Vec<Value>, GateError>` · L371-L418
 ```mermaid
 sequenceDiagram
   participant visioncraft__deepsec as deepsec mod
@@ -162,6 +162,10 @@ sequenceDiagram
     end
   end
   loop for finding in &mut output
+    opt finding.get(#quot;findings#quot;).and_then(Value::as_array).is…
+      visioncraft__deepsec->>visioncraft__deepsec: error(70, #quot;finding row …)
+      Note over visioncraft__deepsec: return Err(error(70, #quot;finding row cannot be both a find…
+    end
     opt via ok_or_else
       visioncraft__deepsec->>visioncraft__deepsec: error(70, #quot;finding lack…)
     end
@@ -173,7 +177,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . deepsec/Attempt#command().`
-`fn command(&mut self, stage: &str, program: &str, args: Vec<String>, cwd: &Path, model: bool, stdin: bool,) -> Result<(i32, Vec<u8>), GateError>` · L484-L559
+`fn command(&mut self, stage: &str, program: &str, args: Vec<String>, cwd: &Path, model: bool, stdin: bool,) -> Result<(i32, Vec<u8>), GateError>` · L516-L591
 ```mermaid
 sequenceDiagram
   participant visioncraft__deepsec___tAttempt as Attempt
@@ -220,7 +224,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . deepsec/validate_workspace_tree().`
-`fn validate_workspace_tree(workspace: &Path) -> Result<(), GateError>` · L582-L638
+`fn validate_workspace_tree(workspace: &Path) -> Result<(), GateError>` · L614-L670
 ```mermaid
 sequenceDiagram
   participant visioncraft__deepsec as deepsec mod
@@ -247,7 +251,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . deepsec/execute().`
-`pub fn execute(options: &DeepsecOptions, cancelled: &AtomicBool) -> Result<i32, GateError>` · L640-L1046
+`pub fn execute(options: &DeepsecOptions, cancelled: &AtomicBool) -> Result<i32, GateError>` · L672-L1078
 > Execute an explicitly requested security gate, returning its legacy exit code.
 ```mermaid
 sequenceDiagram

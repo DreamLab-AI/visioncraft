@@ -3,8 +3,8 @@ sealmap: 2
 source: src/plan.rs
 module: "sym:cargo visioncraft . plan/"
 language: rust
-source_hash: blake3:0c39b973a72d258d18a489bd487d5fea34804216b30f2f4f3f1816a6a3667fc7
-lines: 425
+source_hash: blake3:aa09be2ca5dd7581616e5067430b0f7527325861cccbbc52d3d608252da6ec9a
+lines: 437
 fragments: 5
 ---
 # `sym:cargo visioncraft . plan/` · src/plan.rs
@@ -90,6 +90,8 @@ classDiagram
   }
   class visioncraft__plan["visioncraft::plan"] {
     <<module>>
+    +const MAX_INVOCATION_ARGS: usize
+    +const MAX_INVOCATION_ENV_NAMES: usize
     +const MAX_PLAN_CHECKS: usize
     +const MAX_PLAN_DURATION_MS: u64
     +const MAX_PLAN_EXPECTATIONS: usize
@@ -122,7 +124,7 @@ classDiagram
 ```
 
 ## `sym:cargo visioncraft . plan/Subject#validate().`
-`pub fn validate(&self) -> Result<(), ContractError>` · L40-L62
+`pub fn validate(&self) -> Result<(), ContractError>` · L44-L66
 > Check identity, dirty-snapshot and unique input-path requirements.
 ```mermaid
 sequenceDiagram
@@ -143,7 +145,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . plan/validate_inputs().`
-`pub(crate) fn validate_inputs(inputs: &[Artifact]) -> Result<(), ContractError>` · L65-L72
+`pub(crate) fn validate_inputs(inputs: &[Artifact]) -> Result<(), ContractError>` · L69-L76
 ```mermaid
 sequenceDiagram
   participant visioncraft__plan as plan mod
@@ -157,7 +159,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . plan/Invocation#validate().`
-`pub fn validate(&self) -> Result<(), ContractError>` · L112-L145
+`pub fn validate(&self) -> Result<(), ContractError>` · L116-L157
 > Validate the bounded argv contract without resolving executables or env.
 ```mermaid
 sequenceDiagram
@@ -166,8 +168,10 @@ sequenceDiagram
   visioncraft__plan___tInvocation->>visioncraft: nonempty(&self.program)
   visioncraft__plan___tInvocation->>visioncraft: require(nonempty(), #quot;invocation.p…)?
   visioncraft__plan___tInvocation->>visioncraft: require(all(), #quot;argv cannot …)?
+  visioncraft__plan___tInvocation->>visioncraft: require(_, #quot;invocation a…)?
   visioncraft__plan___tInvocation->>visioncraft: relative_path(&self.cwd)
   visioncraft__plan___tInvocation->>visioncraft: require(_, #quot;cwd must be …)?
+  visioncraft__plan___tInvocation->>visioncraft: require(_, #quot;invocation e…)?
   loop for name in &self.env
     visioncraft__plan___tInvocation->>visioncraft: require(_, #quot;invalid envi…)?
     visioncraft__plan___tInvocation->>visioncraft: require(insert(), #quot;duplicate en…)?
@@ -177,7 +181,7 @@ sequenceDiagram
 ```
 
 ## `sym:cargo visioncraft . plan/QualityPlan#validate().`
-`pub fn validate(&self) -> Result<(), ContractError>` · L299-L410
+`pub fn validate(&self) -> Result<(), ContractError>` · L311-L422
 > Validate identifiers, references and bounded execution policies.
 ```mermaid
 sequenceDiagram
