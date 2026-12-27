@@ -1,32 +1,27 @@
+<div align="center">
+
 # VisionCraft
 
-**Engineering guidance and executable evidence gates for coding agents and people.**
+### Expectation-driven engineering and executable evidence gates for people and coding agents
 
-VisionCraft helps you define a change, test it and give reviewers a clear record
-of what the results support. Use its [coding-agent skill](skills/visioncraft/SKILL.md),
-Rust library or CLI with your existing repository, CI and issue tracker.
+[![crates.io](https://img.shields.io/crates/v/visioncraft.svg?style=flat-square)](https://crates.io/crates/visioncraft)
+[![docs.rs](https://img.shields.io/docsrs/visioncraft?style=flat-square)](https://docs.rs/visioncraft)
+[![Rust](https://img.shields.io/badge/Rust-1.88%2B-orange?style=flat-square)](Cargo.toml)
+[![Licence](https://img.shields.io/badge/Licence-MIT%20OR%20Apache--2.0-blue?style=flat-square)](LICENSE-MIT)
 
-For an empty-search bug, that might mean reproducing the error, fixing it and
-checking both empty and ordinary queries. A shared event-format change needs
-consumer, compatibility and migration checks too. The method scales with the
-consequences, while keeping a merged fix distinct from a deployed one.
+[Install](#install) · [Local example](#a-complete-local-example) · [Expectations](#expectations-and-review) · [Upstreams](#specialist-upstreams) · [Library](#rust-library) · [VisionFlow](#place-in-the-visionflow-estate)
+
+</div>
+
+VisionCraft (`v0.3.0`) helps you define a change, test it proportionately and hand reviewers a byte-verified record of what the checks prove. Use its [coding-agent skill](skills/visioncraft/SKILL.md), pure Rust library or CLI with your existing repository, CI and issue tracker — no framework, account or model subscription required.
 
 | Component | What it provides |
 |---|---|
 | Skill | Expectation-driven development, TDD, debugging, architecture decisions and review practices |
-| Rust core | Typed plans, evidence verification and deterministic gate decisions; no process or network calls |
+| Rust core | Typed plans, SHA-256 artefact verification and deterministic gate decisions; no process or network calls |
 | CLI | Explicit command execution, bounded captures and source/evidence freshness checks |
 
-Required missing, failed, stale or incomplete evidence cannot earn a pass.
-Passing means the declared checks satisfied their policy; it does not establish
-complete coverage, correctness, security or deployment. No Agentbox installation,
-agent framework or model subscription is required for the core.
-
-[Crates.io](https://crates.io/crates/visioncraft) ·
-[Rust API](https://docs.rs/visioncraft) ·
-[VisionFlow estate](#place-in-the-visionflow-estate)
-
-**Give a reviewer a repeatable check.** State the behaviour a user should see, capture the failing case and rerun it after the edit. Attach the result to the expectation. Teams can add specialist security and coverage checks through the optional Deepsec and Agentic QE integrations.
+Required missing, failed, stale or incomplete evidence never earns a pass; optional **Deepsec** and **Agentic QE** integrations plug in cleanly under versioned contracts.
 
 ## Install
 
@@ -94,12 +89,6 @@ visioncraft evaluate quality.json --receipts evidence-1 \
 Its source fields are checked against disk; matching repository/configuration
 labels remain `caller-attested`. A digest written in a label does not verify a
 file: include the actual configuration in `--input` to bind its bytes.
-
-## What to send a reviewer
-
-For the example above, keep the baseline revision, the change to `limit.txt`, the expectation and the new evaluation together. Ask the reviewer to change the input once more and confirm that the old receipt stops satisfying the check. That small negative test shows why a passing result belongs to a particular version of the work.
-
-For a larger Rust change, [Sealmap](https://github.com/DreamLab-AI/sealmap) can locate callers worth testing. Choose an observable result for each risk. A list of callers alone cannot tell the reviewer whether the behaviour survived.
 
 ## Expectations and review
 
@@ -196,21 +185,17 @@ outcome and individual check/expectation results. See the generated rustdoc and
 
 ## Place in the VisionFlow estate
 
-VisionCraft succeeds the Build with Quality skill developed across DreamLab-AI's
-estate. The [migration guide](docs/MIGRATION.md) accounts for every former resource.
-It remains independently usable.
+VisionCraft succeeds the Build with Quality skill developed across the DreamLab estate ([migration guide](docs/MIGRATION.md)) and remains independently usable.
 
 | Project | Connection |
 |---|---|
-| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Cross-project architecture, audit records and documentation |
-| [Sealmap](https://github.com/DreamLab-AI/sealmap) | Shared diagram, review and model-family contracts consumed by VisionCraft |
-| [Stratum](https://github.com/DreamLab-AI/stratum) | Can host the skill and executable in a configured workspace. Check the installed version before comparing receipts. |
+| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon, cross-project architecture and audit records |
+| [Stratum](https://github.com/DreamLab-AI/stratum) (`0.1.0-alpha.31`) | Sovereign agent runtime hosting coding-agent skills and workspace commands (succeeded retired `agentbox`) |
+| [Sealmap](https://github.com/DreamLab-AI/sealmap) (`0.4.0`) | Shared diagram, code-indexing and review-receipt contracts (`sealmap review`) consumed by VisionCraft |
+| [dream-engine](https://github.com/DreamLab-AI/dream-engine) (`0.5.1`) & [Codescape](https://github.com/DreamLab-AI/codescape) | Complementary paired nightly evaluation gates and 3D call-graph exploration |
+| [diagram-ir](https://github.com/DreamLab-AI/diagram-ir) (`0.1.1`) | Deterministic diagram extraction backing diagram diagnosis checks |
 
-The historical Agentbox Deepsec adapter projected policy into the same VisionCraft executable;
-it retains no parallel gate implementation. Ruflo handles coordination and
-Agentic QE provides direct testing tools. A source pin does not establish live
-activation. The [Agentbox integration reference](skills/visioncraft/references/ecosystem-agentbox.md)
-tracks memory, routing and deployment responsibilities.
+The historical [Agentbox integration reference](skills/visioncraft/references/ecosystem-agentbox.md) preserves the earlier runtime mapping for lineage.
 
 ## Limits and development
 
