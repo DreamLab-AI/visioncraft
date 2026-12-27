@@ -95,6 +95,12 @@ Its source fields are checked against disk; matching repository/configuration
 labels remain `caller-attested`. A digest written in a label does not verify a
 file: include the actual configuration in `--input` to bind its bytes.
 
+## What to send a reviewer
+
+For the example above, keep the baseline revision, the change to `limit.txt`, the expectation and the new evaluation together. Ask the reviewer to change the input once more and confirm that the old receipt stops satisfying the check. That small negative test shows why a passing result belongs to a particular version of the work.
+
+For a larger Rust change, [Sealmap](https://github.com/DreamLab-AI/sealmap) can locate callers worth testing. Choose an observable result for each risk. A list of callers alone cannot tell the reviewer whether the behaviour survived.
+
 ## Expectations and review
 
 The [EDD reference](skills/visioncraft/references/edd.md) explains how to bind
@@ -198,9 +204,9 @@ It remains independently usable.
 |---|---|
 | [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Cross-project architecture, audit records and documentation |
 | [Sealmap](https://github.com/DreamLab-AI/sealmap) | Shared diagram, review and model-family contracts consumed by VisionCraft |
-| [Agentbox](https://github.com/DreamLab-AI/agentbox) | Installs a pinned release and canonical skill, supplies host policy and credentials, and routes agents through Jev |
+| [Stratum](https://github.com/DreamLab-AI/stratum) | Can host the skill and executable in a configured workspace. Check the installed version before comparing receipts. |
 
-Agentbox's Deepsec adapter projects policy into the same VisionCraft executable;
+The historical Agentbox Deepsec adapter projected policy into the same VisionCraft executable;
 it retains no parallel gate implementation. Ruflo handles coordination and
 Agentic QE provides direct testing tools. A source pin does not establish live
 activation. The [Agentbox integration reference](skills/visioncraft/references/ecosystem-agentbox.md)
