@@ -610,9 +610,9 @@ dependencies = [
 
 [[package]]
 name = "sealmap-corpus"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0281344b60c27a86abbea1289ffd8d2f6538ea7bf9c1de4ce9e0a8c14b39126"
+checksum = "a32d7d52a75053bfa7ab415171f46b3b523acd333923abecd586b3aff78e53e2"
 dependencies = [
  "blake3",
  "sealmap-dense",
@@ -626,27 +626,27 @@ dependencies = [
 
 [[package]]
 name = "sealmap-dense"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b8eebf512c3fcbab8c66c46971cf68480892ee4d4a3dc11d49418dbefbf41aa"
+checksum = "0dee50d63e6d3eb451052aac36a806f85e6b432d90bcfbadf34065b57ca15aee"
 dependencies = [
  "sealmap-model",
 ]
 
 [[package]]
 name = "sealmap-mermaid"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05844d2c39aad7da7544c7fd774dcad4fbd5f214fbc02cbf40991f1c0e7bde36"
+checksum = "e8795de4abf82f7c32ea74d041e7531f56c0d9549717d11e8a8edc9d6e572345"
 dependencies = [
  "sealmap-model",
 ]
 
 [[package]]
 name = "sealmap-model"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9454c279810b116510934e278523dc985b296531b7dcd0fc6bcc26f90534c012"
+checksum = "ba4df2f6483125ac8f250c0ba8d2d5f8801882c15feed1ec4f102109d0d60e14"
 dependencies = [
  "blake3",
  "ignore",

@@ -191,7 +191,7 @@ VisionCraft succeeds the Build with Quality skill developed across the DreamLab 
 |---|---|
 | [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon, cross-project architecture and audit records |
 | [Stratum](https://github.com/DreamLab-AI/stratum) (`0.1.0-alpha.31`) | Sovereign agent runtime hosting coding-agent skills and workspace commands (succeeded retired `agentbox`) |
-| [Sealmap](https://github.com/DreamLab-AI/sealmap) (`0.4.0`) | Shared diagram, code-indexing and review-receipt contracts (`sealmap review`) consumed by VisionCraft |
+| [Sealmap](https://github.com/DreamLab-AI/sealmap) (`0.4.1`) | Shared diagram, code-indexing and review-receipt contracts (`sealmap review`) consumed by VisionCraft |
 | [dream-engine](https://github.com/DreamLab-AI/dream-engine) (`0.5.1`) & [Codescape](https://github.com/DreamLab-AI/codescape) | Complementary paired nightly evaluation gates and 3D call-graph exploration |
 | [diagram-ir](https://github.com/DreamLab-AI/diagram-ir) (`0.1.1`) | Deterministic diagram extraction backing diagram diagnosis checks |
 
