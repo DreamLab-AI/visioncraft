@@ -13,7 +13,7 @@
 
 </div>
 
-VisionCraft (`v0.3.0`) helps you define a change, test it proportionately and hand reviewers a byte-verified record of what the checks prove. Use its [coding-agent skill](skills/visioncraft/SKILL.md), pure Rust library or CLI with your existing repository, CI and issue tracker — no framework, account or model subscription required.
+VisionCraft (`v0.3.1`) helps you define a change, test it proportionately and hand reviewers a byte-verified record of what the checks prove. Use its [coding-agent skill](skills/visioncraft/SKILL.md), pure Rust library or CLI with your existing repository, CI and issue tracker — no framework, account or model subscription required.
 
 | Component | What it provides |
 |---|---|
@@ -29,7 +29,7 @@ Rust 1.88 or later is required. Native execution currently supports Linux with g
 the deterministic library remains independent of the operating system.
 
 ```sh
-cargo install visioncraft --locked --version 0.3.0
+cargo install visioncraft --locked --version 0.3.1
 visioncraft --help
 ```
 
@@ -37,7 +37,7 @@ For the pure Rust library without CLI/process dependencies:
 
 ```toml
 [dependencies]
-visioncraft = { version = "0.3.0", default-features = false }
+visioncraft = { version = "0.3.1", default-features = false }
 ```
 
 For a coding agent, install the complete `skills/visioncraft/` directory from the
