@@ -3,7 +3,7 @@ name: visioncraft
 description: Builds features with proportionate tests and evidence, diagnoses persistent bugs, and checks engineering designs and release gates. Use for expectation-driven development, difficult debugging, imported review findings, Rust changes, browser-targeted code (Rust compiled to WebAssembly by default), Rust-native desktop and web UI with the Rune GPU framework, or a requested quality review. Simple edits and standalone prose changes do not need the full workflow.
 license: MIT OR Apache-2.0
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   category: "engineering-quality"
 ---
 
